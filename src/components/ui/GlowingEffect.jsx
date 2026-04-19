@@ -47,16 +47,17 @@ const GlowingEffect = memo(
           );
           const inactiveRadius = 0.5 * Math.min(width, height) * inactiveZone;
 
-          if (distanceFromCenter < inactiveRadius) {
+          if (distanceFromCenter < inactiveRadius && !glow) {
             element.style.setProperty("--active", "0");
             return;
           }
 
           const isActive =
-            mouseX > left - proximity &&
+            glow ||
+            (mouseX > left - proximity &&
             mouseX < left + width + proximity &&
             mouseY > top - proximity &&
-            mouseY < top + height + proximity;
+            mouseY < top + height + proximity);
 
           element.style.setProperty("--active", isActive ? "1" : "0");
 
@@ -130,6 +131,15 @@ const GlowingEffect = memo(
                   var(--black),
                   var(--black) calc(25% / var(--repeating-conic-gradient-times))
                 )`
+                : variant === "thunder"
+                ? `repeating-conic-gradient(
+                    from 0deg at 50% 50%,
+                    #00F7FF 0%,
+                    #FFFFFF 5%,
+                    #00F7FF 10%,
+                    transparent 10%,
+                    transparent 50%
+                  )`
                 : `radial-gradient(circle, #dd7bbb 10%, #dd7bbb00 20%),
                 radial-gradient(circle at 40% 40%, #d79f1e 5%, #d79f1e00 15%),
                 radial-gradient(circle at 60% 60%, #5a922c 10%, #5a922c00 20%), 

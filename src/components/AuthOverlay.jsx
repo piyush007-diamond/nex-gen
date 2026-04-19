@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Mail, Lock, Loader2, Sparkles } from 'lucide-react';
+import { X, Mail, Lock, Loader2, Sparkles, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const AuthOverlay = ({ isOpen, onClose }) => {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fullName, setFullName] = useState(''); // New State
+  const [phone, setPhone] = useState(''); // New State
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const { signIn, signUp } = useAuth();
@@ -20,7 +22,7 @@ const AuthOverlay = ({ isOpen, onClose }) => {
       if (isLogin) {
         await signIn(email, password);
       } else {
-        await signUp(email, password);
+        await signUp(email, password, fullName, phone);
         alert('Check your email for the confirmation link!');
       }
       onClose();
@@ -72,6 +74,36 @@ const AuthOverlay = ({ isOpen, onClose }) => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
+            {!isLogin && (
+               <div>
+                <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-accent mb-2">Full Name</label>
+                <div className="relative mb-4">
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600" size={18} />
+                  <input 
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-sm text-white focus:border-accent/50 focus:outline-none transition-all"
+                    placeholder="John Doe"
+                    required
+                  />
+                </div>
+
+                <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-accent mb-2">Phone Number</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600">📞</span>
+                  <input 
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-sm text-white focus:border-accent/50 focus:outline-none transition-all"
+                    placeholder="+1 (555) 000-0000"
+                    required
+                  />
+                </div>
+              </div>
+            )}
+
             <div>
               <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-accent mb-2">Email Address</label>
               <div className="relative">

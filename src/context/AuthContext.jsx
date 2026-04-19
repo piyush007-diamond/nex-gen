@@ -32,9 +32,29 @@ export const AuthProvider = ({ children }) => {
   const openAuth = () => setIsAuthOpen(true);
   const closeAuth = () => setIsAuthOpen(false);
 
-  const signUp = async (email, password) => {
-    const { data, error } = await supabase.auth.signUp({ email, password });
+  const signUp = async (email, password, fullName, phone) => {
+    // 1. Sign up with metadata
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          phone: phone, 
+          avatar_url: `https://api.dicebear.com/9.x/avataaars/svg?seed=${email}`, // Dynamic Default
+        },
+      },
+    });
     if (error) throw error;
+    return data;
+  };
+
+  const updateProfile = async (updates) => {
+    const { data, error } = await supabase.auth.updateUser({
+      data: updates
+    });
+    if (error) throw error;
+    setUser(data.user); // Update local state immediately
     return data;
   };
 
@@ -50,7 +70,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, user, loading, isAuthOpen, openAuth, closeAuth, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ isLoggedIn, user, loading, isAuthOpen, openAuth, closeAuth, signIn, signUp, signOut, updateProfile }}>
       {children}
     </AuthContext.Provider>
   );

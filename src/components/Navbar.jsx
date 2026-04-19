@@ -8,7 +8,7 @@ import AuthOverlay from './AuthOverlay';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { isLoggedIn, signOut, isAuthOpen, openAuth, closeAuth } = useAuth();
+  const { isLoggedIn, user, signOut, isAuthOpen, openAuth, closeAuth } = useAuth();
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollY } = useScroll();
   const location = useLocation();
@@ -32,6 +32,7 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Home", path: "/" },
+    { name: "YouTube", path: "/youtube" },
     { name: "Courses", path: "/courses" },
     { name: "Academy", path: "/academics" },
     { name: "The Vault", path: "/vault" },
@@ -65,8 +66,8 @@ const Navbar = () => {
               backdrop-blur-xl bg-black/50
               transition-all duration-500 ease-in-out relative
               ${isScrolled 
-                ? 'rounded-full px-8 py-3' 
-                : 'rounded-full px-12 py-4'
+                ? 'rounded-full px-16 py-5 mt-0 w-fit min-w-[600px]' 
+                : 'rounded-2xl px-12 py-4 mt-2 w-fit min-w-[700px]'
               }
             `}
           >
@@ -93,32 +94,46 @@ const Navbar = () => {
               );
             })}
           </motion.nav>
-
-          {/* 3. AUTH & UTILS */}
-          <div className="flex-1 flex items-center justify-end gap-3 md:gap-4 pointer-events-auto">
-            {isLoggedIn ? (
-              <div className="hidden md:flex items-center gap-4">
-                <button
-                  onClick={() => signOut()}
-                  className="text-gray-400 hover:text-white text-[10px] md:text-xs font-black uppercase tracking-widest transition-colors"
-                >
-                  Sign Out
-                </button>
-                <Link
-                  to="/profile"
-                  className="bg-accent text-black font-black text-[10px] md:text-xs px-5 md:px-6 py-2.5 rounded-full uppercase tracking-widest hover:shadow-neon hover:scale-105 active:scale-95 transition-all"
-                >
-                  Profile
-                </Link>
+ 
+        {/* 3. STATIC AUTH & UTILS (Top Right) */}
+        <div className="absolute top-6 right-6 z-[110] flex items-center gap-4 pointer-events-auto">
+          {isLoggedIn ? (
+            <div className="hidden md:flex items-center gap-4 relative group">
+              <Link to="/profile" className="block">
+                <div className="w-10 h-10 rounded-full border-2 border-accent/50 overflow-hidden hover:border-accent transition-colors shadow-neon">
+                  <img 
+                    src={user?.user_metadata?.avatar_url || 'https://api.dicebear.com/9.x/avataaars/svg?seed=Guest'} 
+                    alt="Profile" 
+                    className="w-full h-full object-cover bg-white/5"
+                  />
+                </div>
+              </Link>
+              
+              {/* Dropdown */}
+              <div className="absolute top-full right-0 mt-4 w-48 bg-[#0A0A0A] border border-white/10 rounded-2xl p-2 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                 <div className="px-4 py-3 border-b border-white/5 mb-2">
+                    <p className="text-white text-sm font-bold truncate">{user?.user_metadata?.full_name || 'NexGen User'}</p>
+                    <p className="text-gray-500 text-[10px] uppercase tracking-widest truncate">Elite Member</p>
+                 </div>
+                 <Link to="/profile" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors mb-1">
+                    My Profile
+                 </Link>
+                 <button 
+                    onClick={() => signOut()}
+                    className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
+                 >
+                    Sign Out
+                 </button>
               </div>
-            ) : (
-              <button
-                onClick={openAuth}
-                className="hidden md:block bg-white text-black font-black text-[10px] md:text-xs px-5 md:px-6 py-2.5 rounded-full uppercase tracking-widest hover:bg-accent hover:shadow-neon hover:scale-105 active:scale-95 transition-all"
-              >
-                Join Elite
-              </button>
-            )}
+            </div>
+          ) : (
+            <button
+              onClick={openAuth}
+              className="hidden md:block bg-white text-black font-black text-[10px] px-6 py-2 rounded-full uppercase tracking-widest hover:bg-accent transition-all"
+            >
+              Join Elite
+            </button>
+          )}
 
             {/* Mobile / Tablet Toggle Button */}
             <button

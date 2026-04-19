@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import { GlowingEffect } from '../ui/GlowingEffect';
 
 const FAQItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -52,21 +53,47 @@ const FinalFooter = () => {
       </div>
 
       {/* 2. FINAL CALL TO ACTION (CTA) */}
-      <div className="max-w-7xl mx-auto border border-accent/20 rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden mb-32">
-        <div className="absolute inset-0 bg-accent/5 blur-[100px] pointer-events-none" />
-        <h4 className="text-5xl md:text-8xl font-black mb-8 tracking-tighter uppercase leading-none">
-          Ready to become <br />
-          <span className="text-accent">NEXGEN?</span>
-        </h4>
-        <p className="text-gray-400 text-xl mb-12 max-w-2xl mx-auto font-light">
-          Join 12,000+ creators building the future of digital influence. The algorithm waits for no one.
-        </p>
-        <motion.button 
-          whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(0,247,255,0.6)" }}
-          className="bg-accent text-black px-16 py-6 rounded-full font-black text-xl tracking-widest shadow-neon"
-        >
-          ENROLL NOW
-        </motion.button>
+      <div className="max-w-7xl mx-auto relative group mb-32">
+        {/* Outer Glow Aura */}
+        <div className="absolute -inset-1 rounded-[3rem] bg-gradient-to-r from-accent via-white to-accent opacity-20 blur-xl group-hover:opacity-40 transition-opacity duration-500" />
+        
+        {/* Main Card Content */}
+        <div className="relative border border-accent/20 rounded-[3rem] p-12 md:p-24 text-center overflow-hidden bg-black">
+          
+          {/* Thunder Effect Layer - Absolute behind text */}
+          <div className="absolute inset-0 z-0 pointer-events-none">
+             <GlowingEffect 
+              variant="thunder"
+              spread={40}
+              glow={true}
+              disabled={false}
+              proximity={256} 
+              inactiveZone={0.01}
+              borderWidth={3}
+              movementDuration={0.5}
+            />
+          </div>
+
+          {/* Background Ambient Blur */}
+          <div className="absolute inset-0 bg-accent/5 blur-[100px] pointer-events-none z-0" />
+
+          {/* Content */}
+          <div className="relative z-10">
+            <h4 className="text-5xl md:text-8xl font-black mb-8 tracking-tighter uppercase leading-none">
+              Ready to become <br />
+              <span className="text-accent">NEXGEN?</span>
+            </h4>
+            <p className="text-gray-400 text-xl mb-12 max-w-2xl mx-auto font-light">
+              Join 12,000+ creators building the future of digital influence. The algorithm waits for no one.
+            </p>
+            <motion.button 
+              whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(0,247,255,0.6)" }}
+              className="bg-accent text-black px-16 py-6 rounded-full font-black text-xl tracking-widest shadow-neon"
+            >
+              ENROLL NOW
+            </motion.button>
+          </div>
+        </div>
       </div>
 
       {/* 3. FOOTER LINKS */}
@@ -101,18 +128,3 @@ const FinalFooter = () => {
 };
 
 export default FinalFooter;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

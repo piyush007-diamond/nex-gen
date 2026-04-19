@@ -1,0 +1,117 @@
+.switcher {
+  --h: 56px;
+  --gap: 0px; /* Reduced gap for a more seamless overlap */
+  --c: #fff;
+  --accent: rgba(255, 255, 255, 0.12);
+  --bg: rgba(255, 255, 255, 0.05);
+  
+  display: flex;
+  gap: var(--gap);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px;
+  border-radius: 100px;
+  background: var(--bg);
+  backdrop-filter: blur(16px);
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.switcher__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.switcher__option {
+  position: relative;
+  cursor: pointer;
+  height: calc(var(--h) - 8px);
+  min-width: 160px; /* Equal width for perfectly centered overlap */
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: color 0.3s;
+}
+
+.switcher__input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.switcher__label-text {
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.switcher__input:checked + .switcher__label-text {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* The Glass Displacement Filter Pill */
+.switcher__filter {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 160px; /* Matches the option min-width */
+  height: calc(var(--h) - 8px);
+  background: var(--accent);
+  border-radius: 100px;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.8, 0, 0.2, 1);
+  filter: url(#switcher);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    inset 0 0 10px rgba(255, 255, 255, 0.05),
+    0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.switcher[data-active="main"] .switcher__filter {
+  transform: translateX(0);
+}
+
+.switcher[data-active="lab"] .switcher__filter {
+  transform: translateX(160px); /* Exactly one option width */
+}
+
+svg:not(:root) {
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .switcher {
+    --h: 48px;
+  }
+  .switcher__option {
+    min-width: 120px;
+  }
+  .switcher__filter {
+    width: 120px;
+  }
+  .switcher[data-active="lab"] .switcher__filter {
+    transform: translateX(120px);
+  }
+  .switcher__label-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+}

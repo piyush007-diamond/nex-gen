@@ -81,8 +81,8 @@ import ProfilePage from './pages/ProfilePage';
 import DigitalProductsPage from './pages/DigitalProductsPage';
 import ContactPage from './pages/ContactPage';
 import CourseDetailPage from './pages/CourseDetailPage'; // Import the dynamic detail page
+import YoutubePage from './pages/YoutubePage';
 import Footer from './components/Footer';
-
 
 import AcademicsLayout from './layouts/AcademicsLayout';
 import AcademicsDashboard from './pages/academics/AcademicsDashboard';
@@ -103,6 +103,7 @@ function App() {
           
           <Route element={<><Navbar /><Outlet /><Footer /></>}>
             <Route path="/" element={<Home />} />
+            <Route path="/youtube" element={<YoutubePage />} />
             <Route path="/courses" element={<CoursesPage />} />
             <Route path="/course/:id" element={<CourseDetailPage />} />
             <Route path="/profile" element={<ProfilePage />} />
