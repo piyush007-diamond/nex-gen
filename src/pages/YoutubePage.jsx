@@ -69,7 +69,7 @@ const YoutubePage = () => {
 
       {/* Removed Background Accents to check video clarity */}
       {/* HERO SECTION - Full Viewport */}
-      <section className="h-screen flex flex-col pt-32 pb-12 relative z-10">
+      <section className="min-h-screen flex flex-col pt-24 md:pt-32 pb-12 relative z-10">
         <div className="flex-1 flex items-center">
           <div className="max-w-7xl mx-auto px-6 w-full">
             {/* Channel Switcher */}
@@ -88,7 +88,7 @@ const YoutubePage = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4 }}
-            className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start"
+            className="grid lg:grid-cols-2 gap-8 md:gap-16 lg:gap-24 items-start"
           >
             {/* LEFT SECTION: CYBER-FRAME IMAGE */}
             <motion.div
@@ -125,10 +125,10 @@ const YoutubePage = () => {
             <div className="relative z-10 pt-10 lg:pt-0">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-accent text-sm font-black tracking-[0.5em] uppercase mb-6">{currentData.subtitle}</h2>
-                <h3 className="text-5xl md:text-7xl font-black mb-8 leading-[0.9]">
+                <h3 className="text-3xl md:text-7xl font-black mb-6 md:mb-8 leading-[0.9]">
                   {currentData.title.split(' ').map((word, i, arr) => {
                      if (i === arr.length - 1) {
-                         return <span key={i} className="text-transparent block mt-2" style={{ WebkitTextStroke: '1.5px #00F7FF', filter: 'drop-shadow(0 0 10px rgba(0,247,255,0.3))' }}>{word}</span>;
+                         return <span key={i} className="text-transparent block mt-1 md:mt-2" style={{ WebkitTextStroke: '1px #00F7FF', filter: 'drop-shadow(0 0 10px rgba(0,247,255,0.3))' }}>{word}</span>;
                      }
                      return word + " ";
                   })}

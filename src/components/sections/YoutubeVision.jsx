@@ -98,7 +98,7 @@ const Word = ({ children, progress, range, isSerif }) => {
         <motion.span
             style={{ opacity, scale, color }}
             className={`
-                text-2xl md:text-5xl font-black leading-tight
+                text-xl md:text-5xl font-black leading-tight
                 ${isSerif ? 'font-instrument-serif italic' : 'font-sans uppercase tracking-tighter'}
             `}
         >
