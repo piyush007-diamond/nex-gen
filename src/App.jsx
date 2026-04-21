@@ -74,6 +74,7 @@
 
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import CoursesPage from './pages/CoursesPage';
 import AcademicsPage from './pages/AcademicsPage';
@@ -91,6 +92,7 @@ import LessonView from './pages/academics/LessonView';
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       {/* Global styling for the app with your signature Cyan selection glow */}
       <div className="bg-black min-h-screen text-white selection:bg-accent selection:text-black">
         

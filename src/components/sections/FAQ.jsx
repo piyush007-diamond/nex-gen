@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { GlowingEffect } from '../ui/GlowingEffect';
 
 const FAQItem = ({ question, answer }) => {
@@ -86,12 +87,14 @@ const FinalFooter = () => {
             <p className="text-gray-400 text-xl mb-12 max-w-2xl mx-auto font-light">
               Join 12,000+ creators building the future of digital influence. The algorithm waits for no one.
             </p>
-            <motion.button 
-              whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(0,247,255,0.6)" }}
-              className="bg-accent text-black px-16 py-6 rounded-full font-black text-xl tracking-widest shadow-neon"
-            >
-              ENROLL NOW
-            </motion.button>
+            <Link to="/course/viral-blueprint">
+              <motion.button 
+                whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(0,247,255,0.6)" }}
+                className="bg-accent text-black px-16 py-6 rounded-full font-black text-xl tracking-widest shadow-neon"
+              >
+                ENROLL NOW
+              </motion.button>
+            </Link>
           </div>
         </div>
       </div>
